@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ivory · champagne gold · muted beige */
+  --color-ivory: #fbf8f1;
+  --color-beige: #f2ebdd;
+  --color-sand: #e3d8c3;
+  --color-gold: #b8975a;
+  --color-gold-soft: #d9c49a;
+  --color-gold-deep: #8a6b2f; /* gold for small text – meets contrast on ivory */
+  --color-ink: #3a3128;
+  --color-taupe: #6f624f;
+
+  --font-serif: "Cormorant Garamond", "Tiro Devanagari Hindi", Georgia, serif;
+  --font-deva: "Tiro Devanagari Hindi", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", "Hind", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Cormorant defaults to old-style figures, which makes "31" read like "3I" */
+  .font-serif {
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-gold) 30%, transparent);
+  }
+}
+
+/* ── Hero background: soft champagne glow on ivory ───────────────────────── */
+.hero-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 38%, rgba(217, 196, 154, 0.28), transparent 70%),
+    linear-gradient(to bottom, #fbf8f1 0%, #f6f0e4 100%);
+}
+
+/* Delicate gold border set inside the page edge, with diamond corners */
+.page-border {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(184, 151, 90, 0.55);
+  pointer-events: none;
+}
+.page-border::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(184, 151, 90, 0.25);
+}
+.page-border i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-gold);
+  transform: rotate(45deg);
+}
+.page-border i:nth-child(1) { top: -4px; left: -4px; }
+.page-border i:nth-child(2) { top: -4px; right: -4px; }
+.page-border i:nth-child(3) { bottom: -4px; left: -4px; }
+.page-border i:nth-child(4) { bottom: -4px; right: -4px; }
+
+/* ── Double-line gold frame used for cards ───────────────────────────────── */
+.gold-frame {
+  position: relative;
+  background: var(--color-ivory);
+  border: 1px solid rgba(184, 151, 90, 0.6);
+}
+.gold-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(184, 151, 90, 0.28);
+  pointer-events: none;
+}
+
+/* ── Entrance + scroll reveal ────────────────────────────────────────────── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.rise {
+  opacity: 0;
+  animation: rise 1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+.arch-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.2s ease-out forwards;
+  animation-delay: var(--d, 0s);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .reveal { opacity: 1; transform: none; animation: none; transition: none; }
+  .arch-line { stroke-dashoffset: 0; animation: none; }
+}
