@@ -50,7 +50,7 @@ export const wedding = {
     hindi: "सीमा",
     parentsEn: "Mr. Ashok Kr. Mahato & Mrs. Geeta Mahato",
     parentsHi: "श्री अशोक कुमार महतो एवं श्रीमती गीता महतो",
-    relationEn: "Daughter of",
+    relationEn: "Daughter",
     relationHi: "की सुपुत्री",
   } satisfies Person,
 
@@ -59,7 +59,7 @@ export const wedding = {
     hindi: "नवल",
     parentsEn: "Mr. Paresh Mahato & Mrs. Indu Mahato",
     parentsHi: "श्री परेश महतो एवं श्रीमती इंदु महतो",
-    relationEn: "Son of",
+    relationEn: "Son",
     relationHi: "के सुपुत्र",
   } satisfies Person,
 
@@ -106,8 +106,8 @@ export const wedding = {
       dateEn: "31 January 2027",
       dateHi: "31 जनवरी 2027",
       isoDate: "2027-01-31",
-      time: "", // ⟵ ADD e.g. "19:00"
-      timeLabel: "", // ⟵ ADD e.g. "7:00 PM onwards"
+      time: "20:00",
+      timeLabel: "8:00 PM onwards",
       venueEn: "The Bengal Club",
       venueHi: "द बंगाल क्लब",
       address: "Sakchi, Jamshedpur, Jharkhand",
